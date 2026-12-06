@@ -1,0 +1,4 @@
+updater.json
+state/
+dist/
+*.exe

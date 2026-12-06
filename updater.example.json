@@ -1,0 +1,29 @@
+{
+  "github_token": "github_pat_xxxxxxxxxxxxxxxxxxxx",
+  "check_interval_minutes": 30,
+  "keep_backups": 3,
+  "proxy": "",
+  "state_dir": "state",
+  "projects": [
+    {
+      "name": "meydoon",
+      "repo": "rovllo/meydoon",
+      "branch": "main",
+      "path": "C:\\inetpub\\wwwroot\\Parcham",
+      "keep": ["config.php", "uploads/", "*.log", "README.md", ".github/", ".gitignore"],
+      "before": [],
+      "after": ["C:\\PHP\\php.exe tools\\migrate.php"],
+      "auto_apply": false,
+      "bridge_grant": "IIS_IUSRS"
+    },
+    {
+      "name": "api-service",
+      "repo": "rovllo/some-node-api",
+      "branch": "main",
+      "path": "/opt/api",
+      "keep": [".env", "node_modules/", "data/"],
+      "after": ["npm ci --omit=dev", "systemctl restart api"],
+      "auto_apply": true
+    }
+  ]
+}

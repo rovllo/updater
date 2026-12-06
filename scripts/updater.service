@@ -1,0 +1,15 @@
+# سرویس systemd برای لینوکس:
+#   sudo cp updater.service /etc/systemd/system/ && sudo systemctl enable --now updater
+[Unit]
+Description=Updater - GitHub deploy agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/opt/updater/updater -c /opt/updater/updater.json watch
+WorkingDirectory=/opt/updater
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
